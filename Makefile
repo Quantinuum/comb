@@ -80,5 +80,8 @@ CMAKE_OPTIONS ?=
 examples:
 	./examples.sh
 
+test-openmp:
+	CC="$(CC)" bash test/run_cpu_openmp.sh $(OPENMP_TEST_OPTIONS)
+
 .PHONY: clean cmake-configure cmake-build cmake-test cuda-configure docs \
-	examples format m4ri-clean mpi-configure
+	examples format m4ri-clean mpi-configure test-openmp
